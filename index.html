@@ -6,9 +6,11 @@
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <title>Медиаканвас · looppio</title>
-  <link rel="stylesheet" href="./styles.css?v=board-1">
+  <link rel="stylesheet" href="./styles.css?v=monitor-1">
   <script defer src="./vendor/videojs-10.5.0.js"></script>
-  <script defer src="./app.js?v=board-2"></script>
+  <script defer src="./diagnostics.js?v=monitor-1"></script>
+  <script defer src="./playback.js?v=monitor-1"></script>
+  <script defer src="./app.js?v=monitor-1"></script>
 </head>
 <body>
   <header class="bar"><div class="brand"><span aria-hidden="true">◧</span>looppio</div><a href="https://t.me/cuzican_nft" target="_blank" rel="noopener noreferrer">@cuzican_nft ↗</a></header>
@@ -16,8 +18,12 @@
     <div class="board-heading">
       <div><h1>Медиаканвас</h1><p id="totals">11 постов</p></div>
       <label class="jump">Перейти к посту <select id="jump"><option value="">Выберите номер</option></select></label>
+      <section id="diagnostics" aria-label="Проверки медиа"></section>
     </div>
-    <details class="help"><summary>Как проверять ссылки</summary><p>«Проверить адрес» запрашивает первые байты по точной сохранённой ссылке. «Обновить медиа» открывает подтверждение в GitHub для владельца. После публикации обновлённого снимка выберите «Загрузить снимок с сайта» у этого поста.</p><p>Время проверок хранится в этом браузере. Нативный просмотр может использовать кэш. При ограничении CORS браузер скрывает HTTP-ответ, даже если медиа открывается.</p></details>
+    <details class="help"><summary>Как читать результаты и обновлять ссылки</summary>
+      <p>Сервер и ваш браузер запрашивают первые два байта сохранённого адреса. Серверные проверки видны всем. Метка сети выбирается вручную, результаты этой сети сохраняются в вашем браузере. Для сравнения разных устройств сохраните отчёт на каждом.</p>
+      <p>Первый отказ ограничивает наблюдаемый срок с точки проверки. Окно показывает время между последней успешной проверкой и первым отказом. Ошибка сети или CORS не раскрывает HTTP-код. Просмотр видео может использовать кэш.</p>
+      <p>Чтобы получить свежую ссылку, нажмите «Обновить медиа» у нужного поста и подтвердите запрос в GitHub. Когда снимок опубликован, вернитесь сюда и нажмите «Загрузить снимок с сайта». Открытый плеер сможет применить новый адрес и измерить восстановление после сбоя.</p></details>
     <div id="board" aria-label="Все посты и медиа"></div>
   </main>
   <template id="post-template">

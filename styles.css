@@ -60,3 +60,54 @@ footer {margin-top:.7rem}
   .post {padding:12px}
   .actions button,.button {min-height:40px}
 }
+
+/* Monitoring shares the canvas width; the players keep their own grid below. */
+.board-heading {flex-wrap:wrap}
+#diagnostics {width:100%;min-width:0;margin-top:8px;padding:clamp(12px,1.5vw,22px);border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:.88rem}
+#diagnostics:empty {display:none}
+.diag-summary {display:flex;align-items:stretch;flex-wrap:wrap;gap:12px 30px}
+.diag-stat {display:grid;align-content:start;gap:2px;min-width:0;font-variant-numeric:tabular-nums}
+.diag-stat strong {color:var(--text);font-size:clamp(1.2rem,2.2vw,1.75rem);letter-spacing:-.035em;line-height:1.15}
+.diag-stat small,.diag-breakdown,.diag-file,.diag-progress,.playback-metrics {color:var(--muted)}
+.diag-breakdown,.diag-progress {margin-top:6px;font-variant-numeric:tabular-nums}
+.diag-toolbar,.diag-actions,.diag-group-options {display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.diag-toolbar,.diag-actions,.diag-profile {margin-top:12px}
+.diag-control {display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
+#diagnostics select,#diagnostics button {font-size:.85rem}
+#diagnostics .emph {background:#234433;border-color:#447257;color:#d4ffe3}
+#diagnostics a,.diag-file a {text-decoration:underline;text-underline-offset:3px}
+#diagnostics input {accent-color:var(--accent)}
+.diag-group-options label {display:inline-flex;align-items:center;min-height:28px}
+.file-head {flex-wrap:wrap;gap:4px 8px}
+.file-head h3 {margin-right:auto}
+.diag-tags {display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.diag-badge {display:inline-flex;align-items:center;padding:2px 6px;border-radius:5px;font:500 .71rem/1.5 ui-monospace,monospace;white-space:nowrap;background:#22282e;color:#c2cad4}
+.diag-badge[data-state="ok"] {background:#19352a;color:#a8f2cb}
+.diag-badge[data-state="denied"] {background:#411f23;color:#ffb6bc}
+.diag-badge[data-state="unknown"] {background:#352d1d;color:#f3d598}
+.diag-file,.playback-metrics {font-size:.77rem;line-height:1.5;padding:7px 10px;border-bottom:1px solid #292f35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.diag-file,.diag-networks {display:grid;gap:3px}
+.playback-metrics summary {color:#c9d1d9}
+.playback-metrics button {font-size:.76rem}
+.diag-file time {white-space:nowrap}
+.stage>.button {margin:12px;text-align:center;justify-content:center}
+#diagnostics details summary {padding:5px 0}
+#diagnostics :is(input,button,select):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:630px) {
+  #diagnostics {padding:12px}
+  .diag-stat {flex:1 1 40%}
+  .diag-toolbar {align-items:stretch}
+  #diagnostics .button,#diagnostics select,.stage>.button {min-height:42px}
+  .diag-actions {gap:6px}
+}
+.diag-server,.diag-networks {display:block;white-space:pre-line}
+.diag-server-at,.diag-profile p {color:var(--muted);font-size:.8rem}
+.diag-server-at {margin-top:2px}
+.diag-profile p,.diag-group-options {margin-top:5px}
+.diag-failed-posts {display:flex;flex-wrap:wrap;gap:6px}
+.diag-progress:empty {display:none}
+#diagnostics textarea {width:100%;min-height:8em}
+.playback-metrics .facts {padding-bottom:3px;gap:3px 10px}
+.playback-metrics .facts dt {font-size:.73rem}
+.playback-metrics .facts dd {color:var(--text)}
+.playback-metrics details[open] .actions {margin:.5rem 0}

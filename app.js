@@ -5,6 +5,7 @@ const REPO = 'https://github.com/looppio/media-link-canvas';
 const $ = id => document.getElementById(id);
 const snapshots = new Map();
 const cards = new Map();
+const tileControls = new WeakMap();
 const memory = new Map();
 const baseline = new Map();
 
@@ -83,9 +84,9 @@ function historyText(current) {
   return {result:record.result || 'Сетевых проверок в этом браузере пока нет', note:observations.join(' · ')};
 }
 
-async function probeURL(current, signal) {
+async function probeURL(current, signal, referrerPolicy = 'no-referrer') {
   const response = await fetch(current.url, {
-    method:'GET', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer',
+    method:'GET', cache:'no-store', credentials:'omit', referrerPolicy,
     headers:{Range:'bytes=0-1'}, signal
   });
   const mime = (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
@@ -99,49 +100,108 @@ async function probeURL(current, signal) {
   const mediaBytes = response.ok && length > 0 && mime.startsWith(current.type === 'video' ? 'video/' : 'image/');
   const detail = mediaBytes ? 'получены медиабайты' : response.ok && length ? 'получены данные' : '';
   const result = ['HTTP ' + response.status,mime,detail,response.redirected ? 'было перенаправление' : ''].filter(Boolean).join(' · ');
-  const patch = {probeAt:at,result};
-  if (mediaBytes) { patch.bytesAt = at; patch.deniedAt = null; patch.deniedCode = null; }
-  if ([403,404,410].includes(response.status) && !getHistory(current.key).deniedAt) {
-    patch.deniedAt = at; patch.deniedCode = response.status;
-  }
-  return patch;
+  return {probeAt:at, result, status:response.status, mediaBytes, mime, redirected:response.redirected};
 }
+
+function fileKey(item) { return item.type + ':' + (item.messageId ?? item.tracking?.fingerprint); }
 
 function drawFile(post, item, index, count) {
   const tile = $('file-template').content.firstElementChild.cloneNode(true);
-  tile.dataset.file = index;
-  tile.id = 'post=' + post.id + '&file=' + index;
-  tile.querySelector('h3').textContent = itemLabel(item) + (item.duration && item.type === 'video' ? ' · ' + item.duration : '');
-  const permalink = action(tile,'permalink');
-  permalink.href = '#' + tile.id;
-  permalink.textContent = count > 1 ? index + ' / ' + count : '#' + (item.messageId || post.id);
   const version = action(tile,'version');
-  const prev = item.tracking?.previousVersion;
-  version.parentElement.hidden = !safeURL(prev?.url);
+  const stage = tile.querySelector('.stage');
+  const probe = action(tile,'probe');
+  let current, meter, media, gate;
+  let openedCold = false;
+  let previousCold;
 
-  let current;
-  let pending;
   function history() {
     const text = historyText(current);
     role(tile,'result').textContent = text.result;
     role(tile,'observation').textContent = text.note;
   }
 
-  function setVersion() {
-    if (pending) { pending.abort(); pending = null; }
+  function recordDisplay(field) {
+    if (!tile.isConnected || !media || media.getAttribute('src') !== current.url) return;
+    saveHistory(current,{[field]:new Date().toISOString()});
+    history();
+  }
+
+  function disposePlayer() {
+    meter?.dispose();
+    meter = null;
+    if (media?.tagName === 'VIDEO') {
+      media.pause();
+      media.removeAttribute('poster');
+      media.removeAttribute('src');
+      media.load();
+    }
+    media = null;
+    gate = null;
+    stage.replaceChildren();
+  }
+
+  function showMedia(recover = false) {
+    const cold = CanvasDiagnostics.isCold(post.id);
+    if (!previousCold && cold) openedCold = false;
+    previousCold = cold;
+    if (cold && !openedCold) {
+      if (gate) return;
+      disposePlayer();
+      gate = elem('button','Открыть медиа вручную');
+      gate.className = 'button';
+      gate.type = 'button';
+      gate.addEventListener('click', () => { openedCold = true; showMedia(); });
+      stage.append(gate);
+      return;
+    }
+    if (gate) { gate.remove(); gate = null; }
+    if (item.type === 'video') {
+      if (!media) {
+        const player = elem('video-player');
+        const skin = elem('video-skin');
+        media = elem('video');
+        const video = media;
+        video.width = 1280; video.height = 720; video.playsInline = true; video.controls = true; video.preload = 'none';
+        if (POSTS.indexOf(post.id) > 2) video.setAttribute('loading','lazy');
+        video.addEventListener('playing', () => recordDisplay('displayAt'));
+        video.addEventListener('error', () => recordDisplay('displayFailedAt'));
+        skin.append(video); player.append(skin); stage.append(player);
+        meter = PlaybackMeter.attach(video,tile,{fingerprint:current.fingerprint,network:CanvasDiagnostics.network});
+        customElements.whenDefined('video-skin').then(() => { if (video.isConnected) video.controls = false; });
+      }
+      media.setAttribute('aria-label','Видео ' + index + ' из поста ' + post.id);
+      const poster = !current.previous && safeURL(item.poster);
+      if (poster && media.getAttribute('poster') !== poster) media.poster = poster;
+      if (!poster) media.removeAttribute('poster');
+      // An ordinary status update must never retry a failed media load.
+      if (media.getAttribute('src') !== current.url || recover) {
+        meter.replace(current.url,{fingerprint:current.fingerprint,recover});
+      }
+    } else {
+      if (!media) {
+        media = elem('img');
+        media.width = 1280; media.height = 800; media.loading = 'lazy'; media.decoding = 'async';
+        media.addEventListener('load', () => recordDisplay('displayAt'));
+        media.addEventListener('error', () => recordDisplay('displayFailedAt'));
+        stage.append(media);
+      }
+      media.alt = itemLabel(item) + ' ' + index + ' из поста ' + post.id;
+      if (media.getAttribute('src') !== current.url) media.src = current.url;
+    }
+  }
+
+  function setVersion(recover = false) {
+    const prev = item.tracking?.previousVersion;
     const old = version.value === 'previous' && safeURL(prev?.url);
     const tracking = old ? prev : item.tracking;
     const revision = old || item.url;
     const fingerprint = tracking?.fingerprint;
     const snapshotAt = old ? prev.lastSeenAt || post.previousCapturedAt : post.capturedAt;
     current = {
-      url:revision, type:item.type, firstSeen:tracking?.firstSeenAt || snapshotAt,
+      url:revision, type:item.type, fingerprint, previous:!!old, firstSeen:tracking?.firstSeenAt || snapshotAt,
       key:'looppio:canvas:observed:v1:' + post.id + ':' + (fingerprint || (post.capturedAt + ':' + index))
     };
-    const session = current;
-    const source = action(tile,'direct');
-    source.href = revision;
-    action(tile,'probe').disabled = false;
+    action(tile,'direct').href = revision;
     const age = role(tile,'age');
     age.dataset.since = current.firstSeen;
     age.textContent = elapsed(current.firstSeen);
@@ -154,68 +214,43 @@ function drawFile(post, item, index, count) {
     const baselineNote = role(tile,'baseline');
     baselineNote.hidden = !firstProbe;
     if (firstProbe) baselineNote.textContent = 'Первая сетевая проверка: ' + stamp(firstProbe.observedAt) + ' UTC · HTTP ' + firstProbe.status + ' · байтов: ' + firstProbe.bytesRead;
-
-    function recordDisplay(field) {
-      if (session !== current || !tile.isConnected) return;
-      saveHistory(current, {[field]:new Date().toISOString()});
-      if (!pending) history();
-    }
-    const stage = tile.querySelector('.stage');
-    const priorVideo = stage.querySelector('video');
-    if (priorVideo) {
-      priorVideo.pause();
-      priorVideo.removeAttribute('src');
-      priorVideo.removeAttribute('poster');
-      priorVideo.load();
-    }
-    stage.replaceChildren();
-    if (item.type === 'video') {
-      const player = elem('video-player');
-      const skin = elem('video-skin');
-      const video = elem('video');
-      video.width = 1280; video.height = 720; video.playsInline = true; video.controls = true; video.preload = 'none';
-      video.setAttribute('loading','lazy');
-      video.setAttribute('aria-label','Видео ' + index + ' из поста ' + post.id);
-      if (!old && safeURL(item.poster)) video.poster = item.poster;
-      video.addEventListener('playing', () => recordDisplay('displayAt'));
-      video.addEventListener('error', () => recordDisplay('displayFailedAt'));
-      video.src = revision;
-      skin.append(video); player.append(skin); stage.append(player);
-      customElements.whenDefined('video-skin').then(() => { if (video.isConnected) video.controls = false; });
-    } else {
-      const photo = elem('img');
-      photo.width = 1280; photo.height = 800; photo.loading = 'lazy'; photo.decoding = 'async';
-      photo.alt = itemLabel(item) + ' ' + index + ' из поста ' + post.id;
-      photo.addEventListener('load', () => recordDisplay('displayAt'));
-      photo.addEventListener('error', () => recordDisplay('displayFailedAt'));
-      photo.src = revision;
-      stage.append(photo);
-    }
+    CanvasDiagnostics.register(tile,{
+      ...current, postId:post.id, index, messageId:item.messageId, baseline:firstProbe,
+      posterFingerprint:!old && item.posterTracking?.fingerprint || null,
+      getPlayback:() => item.type === 'video' ? PlaybackMeter.report(tile) : null
+    });
+    showMedia(recover);
     history();
   }
 
-  action(tile,'probe').addEventListener('click', async () => {
-    if (pending) return;
-    const controller = new AbortController();
-    pending = controller;
-    const session = current;
-    const button = action(tile,'probe');
-    button.disabled = true;
-    role(tile,'result').textContent = 'Запрашиваем первые байты…';
-    const timer = setTimeout(() => controller.abort(),15000);
-    let patch;
-    try { patch = await probeURL(session,controller.signal); }
-    catch {
-      patch = {probeAt:new Date().toISOString(), result:controller.signal.aborted ? 'Ответ не получен за 15 с' : 'HTTP-ответ недоступен для чтения (сеть или CORS)'};
-    } finally { clearTimeout(timer); }
-    if (pending !== controller) return;
-    pending = null;
-    if (!tile.isConnected || current !== session) return;
-    saveHistory(current,patch); history(); button.disabled = false;
-  });
+  function update(freshPost, freshItem, ordinal, total, recover) {
+    tile.dataset.playbackKey = freshPost.id + ':' + fileKey(freshItem);
+    post = freshPost; item = freshItem; index = ordinal;
+    tile.dataset.file = index;
+    tile.id = 'post=' + post.id + '&file=' + index;
+    tile.querySelector('h3').textContent = itemLabel(item) + (item.duration && item.type === 'video' ? ' · ' + item.duration : '');
+    const permalink = action(tile,'permalink');
+    permalink.href = '#' + tile.id;
+    permalink.textContent = total > 1 ? index + ' / ' + total : '#' + (item.messageId || post.id);
+    version.parentElement.hidden = !safeURL(item.tracking?.previousVersion?.url);
+    version.value = 'current';
+    setVersion(recover);
+  }
 
-  version.addEventListener('change',setVersion);
-  setVersion();
+  probe.addEventListener('click', () => CanvasDiagnostics.check(tile));
+  tile.addEventListener('canvas:probe',event => {
+    const data = event.detail;
+    const patch = {probeAt:data.probeAt,result:data.result};
+    if (data.mediaBytes) patch.bytesAt = data.probeAt;
+    if ([403,404,410].includes(data.status) && !getHistory(current.key).deniedAt) {
+      patch.deniedAt = data.probeAt; patch.deniedCode = data.status;
+    }
+    saveHistory(current,patch);
+    history();
+  });
+  version.addEventListener('change',() => setVersion());
+  tileControls.set(tile,{key:fileKey(item),update,showMedia,disposePlayer,renderMeter:() => meter?.render()});
+  update(post,item,index,count,false);
   return tile;
 }
 
@@ -234,8 +269,6 @@ function drawCard(id, post) {
   card.dataset.post = id;
   card.tabIndex = -1;
   card.id = 'post=' + id;
-  const listed = files(post);
-  card.classList.toggle('album',listed.length > 1);
   card.querySelector('h2').textContent = 'Пост #' + id;
   action(card,'telegram').href = 'https://t.me/cuzican_nft/' + id;
   const issue = new URL(REPO + '/issues/new');
@@ -243,18 +276,40 @@ function drawCard(id, post) {
   issue.searchParams.set('body','Обновить сохранённые ссылки только для поста https://t.me/cuzican_nft/' + id + '.');
   action(card,'refresh').href = issue.href;
   const content = card.querySelector('.files');
-  listed.forEach((item,i) => content.append(drawFile(post,item,i+1,listed.length)));
-  const note = card.querySelector('.note');
-  note.textContent = post?.note || (!listed.length ? 'Сохранённые медиа не найдены.' : '');
-  if (!post) note.textContent = 'Не удалось прочитать опубликованный снимок.';
-  note.hidden = !note.textContent;
-  for (const raw of post?.externalLinks || []) {
-    if (!safeURL(raw)) continue;
-    const a = elem('a',new URL(raw).hostname);
-    a.href = raw; a.target = '_blank'; a.rel = 'noopener noreferrer';
+
+  function sync(fresh) {
+    const listed = files(fresh);
+    card.classList.toggle('album',listed.length > 1);
+    const existing = new Map([...content.children].map(tile => [tileControls.get(tile).key,tile]));
+    listed.forEach((item,i) => {
+      const key = fileKey(item);
+      let tile = existing.get(key);
+      if (tile) {
+        existing.delete(key);
+        tileControls.get(tile).update(fresh,item,i+1,listed.length,true);
+      } else tile = drawFile(fresh,item,i+1,listed.length);
+      const at = content.children[i] || null;
+      if (tile !== at) {
+        if (tile.parentElement === content && content.moveBefore) content.moveBefore(tile,at);
+        else content.insertBefore(tile,at);
+      }
+    });
+    for (const tile of existing.values()) { tileControls.get(tile).disposePlayer(); tile.remove(); }
+    const note = card.querySelector('.note');
+    note.textContent = !fresh ? 'Не удалось прочитать опубликованный снимок.' :
+      fresh.note || (!listed.length ? 'Сохранённые медиа не найдены.' : '');
+    note.hidden = !note.textContent;
     const external = card.querySelector('.external');
-    external.append(a, ' '); external.hidden = false;
+    external.replaceChildren();
+    for (const raw of fresh?.externalLinks || []) {
+      if (!safeURL(raw)) continue;
+      const a = elem('a',new URL(raw).hostname);
+      a.href = raw; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      external.append(a,' ');
+    }
+    external.hidden = !external.childElementCount;
   }
+  sync(post);
   action(card,'reread').addEventListener('click', async event => {
     const button = event.currentTarget;
     button.disabled = true;
@@ -265,15 +320,11 @@ function drawCard(id, post) {
       if (post && post.capturedAt === fresh.capturedAt && post.revision === fresh.revision) {
         feedback.textContent = 'На сайте тот же снимок.';
       } else {
-        const replacement = drawCard(id,fresh);
-        replacement.querySelector('.feedback').textContent = 'Загружен опубликованный снимок.';
-        snapshots.set(id,fresh); cards.set(id,replacement);
-        // Keep every other post and its active media elements mounted.
-        for (const video of card.querySelectorAll('video')) {
-          video.pause(); video.removeAttribute('src'); video.removeAttribute('poster'); video.load();
-        }
-        card.replaceWith(replacement);
-        action(replacement,'reread').focus({preventScroll:true});
+        sync(fresh);
+        post = fresh;
+        snapshots.set(id,fresh);
+        feedback.textContent = 'Загружен опубликованный снимок.';
+        CanvasDiagnostics.render();
         totals();
       }
     } catch { feedback.textContent = 'Не удалось прочитать опубликованный снимок.'; }
@@ -308,7 +359,8 @@ function scrollToRoute() {
 }
 
 function updateAges() {
-  for (const age of document.querySelectorAll('details[open] [data-since]')) age.textContent = elapsed(age.dataset.since);
+  CanvasDiagnostics.tick();
+  for (const age of document.querySelectorAll('details[open] [data-role=age][data-since]')) age.textContent = elapsed(age.dataset.since);
 }
 
 for (const id of POSTS) $('jump').add(new Option('Пост #' + id,id));
@@ -320,6 +372,12 @@ $('jump').addEventListener('change', e => {
 addEventListener('hashchange',scrollToRoute);
 document.addEventListener('toggle',updateAges,true);
 setInterval(updateAges,1000);
+document.addEventListener('canvas:network',() => {
+  for (const tile of document.querySelectorAll('#board [data-file]')) tileControls.get(tile)?.renderMeter();
+});
+document.addEventListener('canvas:groups',() => {
+  for (const tile of document.querySelectorAll('#board [data-file]')) tileControls.get(tile)?.showMedia();
+});
 
 async function load() {
   const snapshotLoad = Promise.all(POSTS.map(async id => {
@@ -338,5 +396,6 @@ async function load() {
     cards.set(id,card); board.append(card);
   }
   totals(); scrollToRoute();
+  await CanvasDiagnostics.start({probe:probeURL,baseline});
 }
 void load();
