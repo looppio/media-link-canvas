@@ -9,12 +9,15 @@ window.PlaybackMeter = (() => {
   const seconds = ms => Number.isFinite(ms) ? (ms / 1000).toLocaleString('ru-RU', {maximumFractionDigits: 2}) + ' с' : '—';
   const nowISO = () => new Date().toISOString();
   const rounded = ms => Math.max(0, Math.round(ms));
+  const storagePrefix = 'looppio:playback:v1:';
 
   function read(tile) {
     const key = tile.dataset.playbackKey || tile.id;
     try {
-      const serialized = localStorage.getItem('looppio:playback:v1:' + key);
-      if (serialized && !memory.has(key)) memory.set(key, JSON.parse(serialized));
+      if (!memory.has(key)) {
+        const rows = JSON.parse(localStorage.getItem(storagePrefix + key));
+        if (Array.isArray(rows)) memory.set(key, rows.filter(r => r && typeof r === 'object'));
+      }
     } catch { /* Storage can be unavailable in private contexts. */ }
     return memory.get(key) || [];
   }
@@ -22,8 +25,12 @@ window.PlaybackMeter = (() => {
   function save(tile, list) {
     const key = tile.dataset.playbackKey || tile.id;
     memory.set(key, list);
-    try { localStorage.setItem('looppio:playback:v1:' + key, JSON.stringify(list)); } catch { /* Keep this tab's data. */ }
+    try { localStorage.setItem(storagePrefix + key, JSON.stringify(list)); } catch { /* Keep this tab's data. */ }
   }
+  window.addEventListener('storage', event => {
+    if (!event.key) memory.clear();
+    else if (event.key.startsWith(storagePrefix)) memory.delete(event.key.slice(storagePrefix.length));
+  });
 
   function attach(video, tile, options = {}) {
     const panel = document.createElement('section');
