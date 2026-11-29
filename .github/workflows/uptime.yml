@@ -1,0 +1,52 @@
+name: Check saved media URLs
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Check all addresses or only the active posts
+        type: choice
+        options: [all, active, auto]
+        default: all
+
+permissions: {}
+
+concurrency:
+  group: media-canvas-uptime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Sample the saved addresses
+        env:
+          SCOPE: ${{ inputs.scope || 'auto' }}
+        run: python3 .github/probe_uptime.py --scope "$SCOPE"
+      - name: Record the observations
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/uptime.json
+          git commit --quiet -m 'Record media uptime sample'
+          for delay in 1 2 4 8 16; do
+            git pull --quiet --rebase origin main
+            if git push --quiet origin HEAD:main; then exit 0; fi
+            sleep "$delay"
+          done
+          exit 1
+      - name: Publish the updated journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main --silent

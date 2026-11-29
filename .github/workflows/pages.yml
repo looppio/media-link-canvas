@@ -28,9 +28,9 @@ jobs:
       - name: Stage the existing site and snapshots
         run: |
           mkdir -p public/data/posts
-          cp index.html app.js styles.css public/
+          cp index.html *.js *.css public/
           cp -R vendor public/
-          cp data/baseline.json public/data/
+          cp data/baseline.json data/uptime.json public/data/
           cp data/posts/*.json public/data/posts/
       - uses: actions/upload-pages-artifact@v4
         with:
