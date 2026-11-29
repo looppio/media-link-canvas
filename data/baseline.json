@@ -4,10 +4,6 @@
   "requestedRange": "bytes=0-31",
   "networkConcurrency": 2,
   "counts": {
-    "preview": {
-      "attempted": 7,
-      "matched": 7
-    },
     "video": {
       "attempted": 12,
       "matched": 12
@@ -18,84 +14,6 @@
     }
   },
   "results": [
-    {
-      "postId": 4,
-      "messageId": 4,
-      "kind": "preview",
-      "fingerprint": "77123cc0fa506944a166a01fd3c13372f05ddf288bf414e2205d17fbd87d61d5",
-      "observedAt": "2026-11-29T01:55:47.897Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/6548",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 5,
-      "messageId": 5,
-      "kind": "preview",
-      "fingerprint": "007d0f806ff5f03177004851d3389c1540028c5c27564e225b08ebd5d54eb0f2",
-      "observedAt": "2026-11-29T01:55:47.897Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/6566",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 6,
-      "messageId": 6,
-      "kind": "preview",
-      "fingerprint": "03a3118e5fba7074db6e2bcb1bcee5dc0d4f58e0ed80c2aeb94fe90a59d7d80e",
-      "observedAt": "2026-11-29T01:55:48.318Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/9032",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 7,
-      "messageId": 7,
-      "kind": "preview",
-      "fingerprint": "4377aae6295bf32d2f104106d80bc6443b94077fbe05bff1579cf2d7161a31df",
-      "observedAt": "2026-11-29T01:55:48.341Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/9069",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 8,
-      "messageId": 8,
-      "kind": "preview",
-      "fingerprint": "c5b332f8c87141b257bb8f7eda4abaf9dd38d9a95019ffab2c5b6b4d753ba0ca",
-      "observedAt": "2026-11-29T01:55:48.657Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/8989",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 9,
-      "messageId": 9,
-      "kind": "preview",
-      "fingerprint": "1d72c3fbb9ff90e48fa94e35f67496fb20756ac1bc64afa937ff20c7f836d77d",
-      "observedAt": "2026-11-29T01:55:48.678Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/8957",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
     {
       "postId": 10,
       "messageId": 10,
@@ -430,19 +348,6 @@
       "status": 206,
       "contentType": "image/jpeg",
       "contentRange": "bytes 0-31/40735",
-      "signature": "jpeg",
-      "bytesRead": 32,
-      "mediaMatched": true
-    },
-    {
-      "postId": 36,
-      "messageId": 36,
-      "kind": "preview",
-      "fingerprint": "19f838da0c24150ecbca96f857a8eae29559677ca420d6d778d66fefb325e600",
-      "observedAt": "2026-11-29T01:55:54.368Z",
-      "status": 206,
-      "contentType": "image/jpeg",
-      "contentRange": "bytes 0-31/6567",
       "signature": "jpeg",
       "bytesRead": 32,
       "mediaMatched": true

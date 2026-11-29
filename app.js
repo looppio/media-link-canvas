@@ -1,6 +1,6 @@
 'use strict';
 
-const POSTS = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 28, 31, 36];
+const POSTS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 28, 31];
 const REPO = 'https://github.com/looppio/media-link-canvas';
 const $ = id => document.getElementById(id);
 const snapshots = new Map();
@@ -284,8 +284,9 @@ function drawCard(id, post) {
 
 function totals() {
   const all = [...snapshots.values()].flatMap(files);
+  const posters = all.filter(f => f.type === 'poster').length;
   $('totals').textContent = POSTS.length + ' постов · видео ' + all.filter(f => f.type === 'video').length +
-    ' · фото ' + all.filter(f => f.type === 'photo').length + ' · обложки ' + all.filter(f => f.type === 'poster').length;
+    ' · фото ' + all.filter(f => f.type === 'photo').length + (posters ? ' · обложки ' + posters : '');
 }
 
 function scrollToRoute() {

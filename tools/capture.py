@@ -15,7 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 CHANNEL = 'cuzican_nft'
-POSTS = (*range(4, 19), 28, 31, 36)
+POSTS = (*range(10, 19), 28, 31)
 DESTINATION = Path(__file__).resolve().parent.parent / 'data' / 'posts'
 LIMIT = 1024 * 1024
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
