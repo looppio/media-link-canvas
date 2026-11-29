@@ -1,0 +1,32 @@
+{
+  "id": 15,
+  "source": "https://t.me/cuzican_nft/15",
+  "capturedAt": "2026-11-29T01:49:44.596Z",
+  "status": "ready",
+  "items": [
+    {
+      "messageId": 15,
+      "type": "video",
+      "poster": "https://cdn4.telesco.pe/file/k1z6OoV_7yS1v_wL3C3TNGBqj31d417t0VRdGhsQ_g2RI7NnIOeFC49Kr17OS2lAdoSq_5AxGNeB8qp-kPNQ93iEFkPt-4t8JFYbDHXDF4nkM-jdr1TRTeLFV9YB6JsEjnIcb5ZLyX09t5dFofkfT9L2_WWvV2pJg0_BZHVFSuNvDf9jfIFDCbqTcaQLHQ_OqFV6PuTFBPzP-GRiaLp-VWk6oL0XzRFs3A1gxnF_Z6561VpmaAMjodeA9Eh1WP8XQWxK2Le_IwH9nddbs_3JAB3voqMrJhHHcb9TBfnma_bJrYZwOy7a1DyURAtwhy4eFqI7uP06pfCAoBBPAKnlgQ",
+      "url": "https://cdn4.telesco.pe/file/0d7518b5b9.mp4?token=ZA-R61xN13Ah62s3XxaQeifT_nqMIMuBlC3qIdXabBMSAzFcqzTWzfmtYdcDSjAjc3b4mN71HAG7VvbUfx2oq9Tvdtid5qS10np81vmoz2wVjMiWuYjteoimK1pFPc-aOcm9PYISh9Bc-Zg87qGSM1PMIZnL6QTMkSRfPtdYjwGafpgbqH52RPdIeGMh7oblaIdNlBNoG_xZ5qxchjpssasQV2xhdvl6am280c6twQ3VNH97EMx2N5-rM645WjEFDle1y1FUuT_digYjCaVtwhAmxp_Tfczeviivu9uwbwswczzrbg62rYUskfPjAuHotkBXUMhKM8XIxQm2kD9ksn0jApu_cvS_CMfeT5FjEcgR_5F35yuRD5BkJcy1xeV8yVTghTA2XW3qzi3clNOjGnvNRpEvfas8HaOGH12vmZgF2B4hHSU3b5oJ7kZ4IcoM1sL-MlLxi7C9Gz7BLPZNQepL3i0qBlYA3yM5fi5KfYZMVOob34eKQV_jZji3tYpMLYW4N2FgYHBkH3hvShw8n10aB_bmYGcaMsVylvt28WK1L4YPmw8kdmO7AlyvmljpFBrVLLoQY1bGw_a-l_KVu0Ga9CnI21CylxLdpB1D8IDs_R_uII98bmKlPrvuZlMYdHApMTOJItQWlmIhxqaPbEyrJMLHkuo2qsAhB7zPWXo",
+      "duration": "0:17",
+      "urlTracking": {
+        "fingerprint": "8119ecb069c9e50623685c34f193e82268b26af71fc555ff9990a8246ea42345",
+        "firstSeenAt": "2026-11-29T01:49:44.596Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      },
+      "posterTracking": {
+        "fingerprint": "a248697a421ec956f6f241e830c4330bc940f8215309ebe2ff1640330f2063c8",
+        "firstSeenAt": "2026-11-29T01:49:44.596Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      }
+    }
+  ],
+  "externalLinks": [],
+  "revision": "2968ef152ecd4b5db86c",
+  "previousCapturedAt": null
+}

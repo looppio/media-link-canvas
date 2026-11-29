@@ -1,0 +1,45 @@
+name: Publish media canvas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# Superseded, pending deployments can be coalesced. Each surviving run checks
+# out the current main after acquiring this lock, including manual captures.
+concurrency:
+  group: media-canvas-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Stage the existing site and snapshots
+        run: |
+          mkdir -p public/data/posts
+          cp index.html app.js styles.css public/
+          cp -R vendor public/
+          cp data/posts/*.json public/data/posts/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

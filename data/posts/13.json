@@ -1,0 +1,32 @@
+{
+  "id": 13,
+  "source": "https://t.me/cuzican_nft/13",
+  "capturedAt": "2026-11-29T01:49:44.594Z",
+  "status": "ready",
+  "items": [
+    {
+      "messageId": 13,
+      "type": "video",
+      "poster": "https://cdn4.telesco.pe/file/Tx6hK0XapSS_mVM6XqdkvJBOYxjlOg5hWl1awAzEw3ibBPsUm12oD8W57NI1TfRG1_vuMTA2oel5VJOIkz772rrxX30_9IAVHKwiaCcJT3ouEO3-4Yb2nnN_GQhh29BiEu4vhxsoBOjydEu4JzjzG472c9W4PrbXdd0MBRSYyB0N8rSaJpn7SXL8GT_PnsU_hvBqHt2NNpgM52UN0cfnwekarCC7y8FoOVHCC2SvWyhsXJ7Cmk8v2PIEjiQ2AlAMCDfLK_ZD5xaAX0n4vgua5kN4ZYH-1Yz-r56r8x6q6ALrmPJtOfEXfL7yaigODaTZXRrTZBaOzdKEq33GBiHa3Q",
+      "url": "https://cdn4.telesco.pe/file/98e56e23c8.mp4?token=swjuhskKXF8tYhbYOxFfGmYzeCM-z8vd1l5_p_kFVXLc9sRmD7vRUn5MUUDUuKzzRzhuZIYXkfnTmVTrhTYZWsDQ5h8hhJV2qcITqgITqfz7nSxNZCGQS4ffBGtFUSkw2iSd8M3SbOlkNGOgyJxEr8LRoyhiEWLFRNe-WFilEcc9e-T3NGbDAe_0vByofw57mg79akBT32SBiVCYcIK9L3Rxa0pncRdg0SwPX0L6eE-EIB8-ukdlLG8Oet5gOvEUKrxQNgtROLea4tRJ18ygaHh1NLKrDYJtatOvW4dldsrXx8tbuZMjTO3TYfj6JBX-zGIvJqoZBpyTHbYj9ZLqrg",
+      "duration": "0:08",
+      "urlTracking": {
+        "fingerprint": "9262e94188675b732d2f1c1c639b08afe0f51208228b5018da705cea58c2854a",
+        "firstSeenAt": "2026-11-29T01:49:44.594Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      },
+      "posterTracking": {
+        "fingerprint": "e6d0386e73e79a2ffcd1aaf21ec00482b2e657e71987b8ce6a8844821ca81ae7",
+        "firstSeenAt": "2026-11-29T01:49:44.594Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      }
+    }
+  ],
+  "externalLinks": [],
+  "revision": "5e31bf5a18f1d0c58f31",
+  "previousCapturedAt": null
+}

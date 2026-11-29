@@ -1,0 +1,23 @@
+{
+  "id": 17,
+  "source": "https://t.me/cuzican_nft/17",
+  "capturedAt": "2026-11-29T01:49:44.958Z",
+  "status": "ready",
+  "items": [
+    {
+      "messageId": 17,
+      "type": "photo",
+      "url": "https://cdn4.telesco.pe/file/Yd1-nRqLvn29aCWAagjK9CSiFecbRTLnf6TrHV3ChwbsctWYlB8g7aTjf4ErzUNWWM1ht7L6HYwS490ng4fRqurH4bLoiB-JYJiJy5-vOSKIyx1yqa5vIrqQtklch7OfcB4sWrw8aFDXh3CSKZiV1U8aysYWCsck9u_lnDUBMsXjTKaLbsCvYrekh1CwPk-TlFmzXaS7gDiWvO_xIZpNqTBJsGi4Q_5lv-2F3z-LPSgYIOvKSfoC3_EkPdP83DMXRiQEL-i_pKPin73Kc5eUY9R8cXCekXwOWarhZ9NBl6x7dhp6uaEkWBh7RKAqdvazNiIXyRxoPWmv0GZnKwFpLg.jpg",
+      "urlTracking": {
+        "fingerprint": "6d94647d1bf3af34bc793080acf30ce8f0fdd51773f9e5ce75ddd9958205b484",
+        "firstSeenAt": "2026-11-29T01:49:44.958Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      }
+    }
+  ],
+  "externalLinks": [],
+  "revision": "b88048b9eb2ca81c87d0",
+  "previousCapturedAt": null
+}

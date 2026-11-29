@@ -1,0 +1,35 @@
+{
+  "id": 7,
+  "source": "https://t.me/cuzican_nft/7",
+  "capturedAt": "2026-11-29T01:49:43.846Z",
+  "status": "unsupported",
+  "items": [],
+  "externalLinks": [],
+  "unavailableItems": [
+    {
+      "messageId": 7,
+      "type": "video",
+      "poster": "https://cdn4.telesco.pe/file/BTBRzdjxvHa-6s45GRKlbA1I-AmnoVs2UbKPL8mWR1vVNi4h9jNe4NCl4FpcfFF6WbWNNjngNwwHpWl0mrqmMBo5QBl03gL6RWb39uyFhziXJz6bRHwVgwejOWEw1xAvB6QGinlBcRknuvhXYaKCBoW7tB-hxBOkcIvjwRmlQBOHWq7Fuv4qTNC6KPOV6sZzEn6zZv11blIUePOIHG9zw-1kUfmgBcYUk7zAzeJ9SDa_el-6kBJm6K7qSi9Ym353ZYgGDJtOs9EXcpmtBcc9dOVNFV7X456RNsUxsOviYZSDjuDHQoSzpEHsFgrSlPsLU7W_ffdtH3ZWPHjSpXav6w",
+      "duration": "0:35",
+      "tooBig": true,
+      "posterTracking": {
+        "fingerprint": "4377aae6295bf32d2f104106d80bc6443b94077fbe05bff1579cf2d7161a31df",
+        "firstSeenAt": "2026-11-29T01:49:43.846Z",
+        "change": "first",
+        "previousFingerprint": null,
+        "previousCapturedAt": null
+      }
+    }
+  ],
+  "preview": "https://cdn4.telesco.pe/file/BTBRzdjxvHa-6s45GRKlbA1I-AmnoVs2UbKPL8mWR1vVNi4h9jNe4NCl4FpcfFF6WbWNNjngNwwHpWl0mrqmMBo5QBl03gL6RWb39uyFhziXJz6bRHwVgwejOWEw1xAvB6QGinlBcRknuvhXYaKCBoW7tB-hxBOkcIvjwRmlQBOHWq7Fuv4qTNC6KPOV6sZzEn6zZv11blIUePOIHG9zw-1kUfmgBcYUk7zAzeJ9SDa_el-6kBJm6K7qSi9Ym353ZYgGDJtOs9EXcpmtBcc9dOVNFV7X456RNsUxsOviYZSDjuDHQoSzpEHsFgrSlPsLU7W_ffdtH3ZWPHjSpXav6w",
+  "note": "Telegram указывает «Media is too big». Для этого видео в публичном виджете доступна только обложка.",
+  "revision": "4c0989e71ed41aa4c3e9",
+  "previousCapturedAt": null,
+  "previewTracking": {
+    "fingerprint": "4377aae6295bf32d2f104106d80bc6443b94077fbe05bff1579cf2d7161a31df",
+    "firstSeenAt": "2026-11-29T01:49:43.846Z",
+    "change": "first",
+    "previousFingerprint": null,
+    "previousCapturedAt": null
+  }
+}
