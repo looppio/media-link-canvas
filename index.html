@@ -6,59 +6,50 @@
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
   <title>Медиаканвас · looppio</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=board-1">
   <script defer src="./vendor/videojs-10.5.0.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=board-1"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="brand-icon" aria-hidden="true">◧</span><strong>looppio</strong><span class="separator">/</span><span>Медиаканвас</span></div>
-    <a href="https://t.me/cuzican_nft" target="_blank" rel="noopener noreferrer">@cuzican_nft</a>
-  </header>
-  <div class="workspace">
-    <aside class="library" aria-label="Посты канала">
-      <div class="rail-label">Посты <span>18</span></div>
-      <nav id="post-list" aria-label="Список постов"></nav>
-      <select id="post-picker" aria-label="Выбрать пост"></select>
-    </aside>
-    <main>
-      <section class="canvas" aria-labelledby="title">
-        <div class="section-title"><h1 id="title">Медиаканвас</h1><a id="telegram-link" target="_blank" rel="noopener noreferrer">Пост в Telegram <span aria-hidden="true">↗</span></a></div>
-        <div id="stage" aria-label="Просмотр медиа"><p class="stage-note">Открываем снимок…</p></div>
-        <div class="file-bar">
-          <span id="media-label">—</span>
-          <div id="file-nav" class="file-nav" hidden>
-            <button id="previous" type="button" aria-label="Предыдущий файл">‹</button>
-            <select id="file-picker" aria-label="Файл в посте"></select>
-            <button id="next" type="button" aria-label="Следующий файл">›</button>
-          </div>
-          <a id="direct" target="_blank" rel="noopener noreferrer" hidden>Открыть адрес <span aria-hidden="true">↗</span></a>
+  <header class="bar"><div class="brand"><span aria-hidden="true">◧</span>looppio</div><a href="https://t.me/cuzican_nft" target="_blank" rel="noopener noreferrer">@cuzican_nft ↗</a></header>
+  <main>
+    <div class="board-heading">
+      <div><h1>Медиаканвас</h1><p id="totals">18 постов</p></div>
+      <label class="jump">Перейти к посту <select id="jump"><option value="">Выберите номер</option></select></label>
+    </div>
+    <details class="help"><summary>Как проверять ссылки</summary><p>«Проверить адрес» запрашивает первые байты по точной сохранённой ссылке. «Обновить медиа» открывает подтверждение в GitHub для владельца. После публикации обновлённого снимка выберите «Загрузить снимок с сайта» у этого поста.</p><p>Время проверок хранится в этом браузере. Нативный просмотр может использовать кэш. При ограничении CORS браузер скрывает HTTP-ответ, даже если медиа открывается.</p></details>
+    <div id="board" aria-label="Все посты и медиа"></div>
+  </main>
+  <template id="post-template">
+    <article class="post">
+      <header class="post-head"><h2></h2><a data-action="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a></header>
+      <div class="files"></div>
+      <p class="note" hidden></p><div class="external" hidden></div>
+      <footer><div class="actions"><a data-action="refresh" class="button emph" target="_blank" rel="noopener noreferrer">Обновить медиа</a><button data-action="reread" type="button">Загрузить снимок с сайта</button></div><p class="feedback" role="status"></p></footer>
+    </article>
+  </template>
+  <template id="file-template">
+    <section class="file" tabindex="-1">
+      <div class="file-head"><h3></h3><a data-action="permalink" title="Ссылка на этот файл в канвасе"></a></div>
+      <div class="stage"></div>
+      <details class="inspector">
+        <summary>Сохранённая ссылка</summary>
+        <div class="inspect">
+          <label class="version" hidden>Версия адреса <select data-action="version"><option value="current">Текущая</option><option value="previous">Предыдущая</option></select></label>
+          <dl class="facts">
+            <div><dt>Возраст адреса</dt><dd data-role="age">—</dd></div>
+            <div><dt>С предыдущего снимка</dt><dd data-role="change">—</dd></div>
+            <div><dt>Впервые сохранён, UTC</dt><dd data-role="first-seen">—</dd></div>
+            <div><dt>Снимок, UTC</dt><dd data-role="captured">—</dd></div>
+            <div><dt>SHA-256, начало</dt><dd data-role="fingerprint">—</dd></div>
+          </dl>
+          <div class="actions"><button type="button" data-action="probe" class="emph">Проверить адрес</button><a data-action="direct" target="_blank" rel="noopener noreferrer">Открыть адрес ↗</a></div>
+          <p data-role="baseline" class="observation" hidden></p>
+          <p data-role="result" class="result" role="status"></p><p data-role="observation" class="observation"></p>
         </div>
-        <p id="notice" class="note" hidden></p>
-        <div id="external" hidden></div>
-      </section>
-      <section class="inspector" aria-labelledby="snapshot-title">
-        <div class="section-title"><h2 id="snapshot-title">Сохранённая ссылка</h2><code id="fingerprint" title="Первые 12 символов SHA-256 адреса">—</code></div>
-        <label id="version-label" hidden>Версия адреса <select id="version"><option value="current">Текущая</option><option value="previous">Предыдущая</option></select></label>
-        <dl class="facts">
-          <div><dt>Возраст адреса</dt><dd id="age">—</dd></div>
-          <div><dt>Впервые сохранён, UTC</dt><dd id="first-seen">—</dd></div>
-          <div><dt>Снимок, UTC</dt><dd id="captured">—</dd></div>
-          <div><dt>С предыдущего снимка</dt><dd id="change">—</dd></div>
-        </dl>
-        <div class="probe-block">
-          <button id="check" class="primary" type="button" disabled>Проверить адрес</button>
-          <div><strong id="result" role="status">Проверок пока нет</strong><p id="observation"></p></div>
-        </div>
-        <p class="explain">Проверка запрашивает первые байты по сохранённому адресу из этой сети. Результаты хранятся в этом браузере.</p>
-      </section>
-      <section class="manage" aria-label="Управление снимком">
-        <div class="buttons"><a id="refresh" class="secondary" target="_blank" rel="noopener noreferrer">Обновить медиа</a><button id="reread" type="button" class="quiet">Загрузить снимок с сайта</button></div>
-        <p class="explain" id="update-info">Владелец подтверждает обновление этого поста в GitHub. После публикации загрузите снимок с сайта.</p>
-        <p id="load-status" role="status"></p>
-      </section>
-    </main>
-  </div>
-  <noscript>Включите JavaScript для выбора поста и просмотра снимка.</noscript>
+      </details>
+    </section>
+  </template>
+  <noscript>Включите JavaScript для просмотра медиа.</noscript>
 </body>
 </html>

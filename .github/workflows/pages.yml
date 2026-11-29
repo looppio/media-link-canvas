@@ -35,6 +35,7 @@ jobs:
           mkdir -p public/data/posts
           cp index.html app.js styles.css public/
           cp -R vendor public/
+          cp data/baseline.json public/data/
           cp data/posts/*.json public/data/posts/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
